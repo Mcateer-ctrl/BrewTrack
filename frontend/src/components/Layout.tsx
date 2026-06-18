@@ -18,14 +18,14 @@ export default function Layout({ children, darkMode, setDarkMode }: LayoutProps)
   ]
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-cream dark:bg-cream-dark">
       {/* Header */}
-      <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+      <header className="bg-surf dark:bg-surf-dark shadow-sm border-b border-mist dark:border-mist-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <Link to="/" className="flex items-center gap-2">
-              <Beer className="h-8 w-8 text-amber-600" />
-              <span className="text-xl font-bold text-gray-900 dark:text-white">BrewTrack</span>
+              <Beer className="h-8 w-8 text-brew-600" />
+              <span className="text-xl font-serif text-charcoal dark:text-charcoal-dark">BrewTrack</span>
             </Link>
             <div className="flex items-center gap-4">
               <nav className="hidden sm:flex gap-1">
@@ -35,8 +35,8 @@ export default function Layout({ children, darkMode, setDarkMode }: LayoutProps)
                     to={item.path}
                     className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                       location.pathname === item.path
-                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
-                        : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'
+                        ? 'bg-brew-100 text-brew-800 dark:bg-brew-900 dark:text-brew-200'
+                        : 'text-ash hover:bg-mist dark:text-ash-dark dark:hover:bg-mist-dark'
                     }`}
                   >
                     {item.label}
@@ -45,7 +45,7 @@ export default function Layout({ children, darkMode, setDarkMode }: LayoutProps)
               </nav>
               <button
                 onClick={() => setDarkMode(!darkMode)}
-                className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700"
+                className="p-2 rounded-lg text-ash hover:bg-mist dark:text-ash-dark dark:hover:bg-mist-dark"
               >
                 {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
               </button>
@@ -55,7 +55,7 @@ export default function Layout({ children, darkMode, setDarkMode }: LayoutProps)
       </header>
 
       {/* Mobile nav */}
-      <nav className="sm:hidden bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-2 flex gap-1">
+      <nav className="sm:hidden bg-surf dark:bg-surf-dark border-b border-mist dark:border-mist-dark px-4 py-2 flex gap-1">
         {navItems.map((item) => {
           const Icon = item.icon
           return (
@@ -64,8 +64,8 @@ export default function Layout({ children, darkMode, setDarkMode }: LayoutProps)
               to={item.path}
               className={`flex-1 flex flex-col items-center gap-1 py-2 rounded-lg text-xs font-medium ${
                 location.pathname === item.path
-                  ? 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
-                  : 'text-gray-500 dark:text-gray-400'
+                  ? 'bg-brew-100 text-brew-800 dark:bg-brew-900 dark:text-brew-200'
+                  : 'text-ash dark:text-ash-dark'
               }`}
             >
               <Icon className="h-4 w-4" />

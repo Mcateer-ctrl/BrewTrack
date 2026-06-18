@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from datetime import datetime, timezone
 
 from database import get_db
-from models import Brew, Reading, ISpindelDevice
+from models import Brew, Reading, ISpindelDevice, ExpenseItem
 from schemas import ExportResponse
 
 router = APIRouter(prefix="/api/export", tags=["export"])
@@ -14,6 +14,7 @@ def export_json(db: Session = Depends(get_db)):
     brews = db.query(Brew).all()
     readings = db.query(Reading).all()
     devices = db.query(ISpindelDevice).all()
+    expenses = db.query(ExpenseItem).all()
 
     def serialize_brew(b):
         return {
@@ -72,9 +73,19 @@ def export_json(db: Session = Depends(get_db)):
             "updated_at": d.updated_at.isoformat() if d.updated_at else None,
         }
 
+    def serialize_expense(e):
+        return {
+            "id": e.id,
+            "brew_id": e.brew_id,
+            "name": e.name,
+            "price": e.price,
+            "created_at": e.created_at.isoformat() if e.created_at else None,
+        }
+
     return {
         "exported_at": datetime.now(timezone.utc).isoformat(),
         "brews": [serialize_brew(b) for b in brews],
         "readings": [serialize_reading(r) for r in readings],
         "devices": [serialize_device(d) for d in devices],
+        "expenses": [serialize_expense(e) for e in expenses],
     }

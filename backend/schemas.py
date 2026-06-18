@@ -20,7 +20,7 @@ class BrewBase(BaseModel):
     yeast_nutrients_used: Optional[str] = None
     base_liquid_used: Optional[str] = None
     amount_of_liquid: Optional[float] = Field(None, gt=0)
-    amount_unit: Optional[str] = Field(None, pattern="^(Litres|Gallons)$")
+    amount_unit: Optional[str] = Field(None, pattern="^(Litres)$")
     fermentation_temperature: Optional[float] = None
     batch_number: Optional[str] = None
     bottling_date: Optional[datetime] = None
@@ -48,7 +48,7 @@ class BrewUpdate(BaseModel):
     yeast_nutrients_used: Optional[str] = None
     base_liquid_used: Optional[str] = None
     amount_of_liquid: Optional[float] = Field(None, gt=0)
-    amount_unit: Optional[str] = Field(None, pattern="^(Litres|Gallons)$")
+    amount_unit: Optional[str] = Field(None, pattern="^(Litres)$")
     fermentation_temperature: Optional[float] = None
     batch_number: Optional[str] = None
     bottling_date: Optional[datetime] = None
@@ -67,6 +67,8 @@ class BrewResponse(BrewBase):
     ispindel_linked: bool = False
     reminder_status: Optional[str] = None
     days_fermenting: Optional[int] = None
+    total_expenses: Optional[float] = None
+    per_liter_price: Optional[float] = None
     created_at: datetime
     updated_at: datetime
 
@@ -94,6 +96,24 @@ class ReadingResponse(ReadingBase):
     source: str
     battery_voltage: Optional[float] = None
     angle: Optional[float] = None
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+# --- Expense Schemas ---
+
+class ExpenseItemCreate(BaseModel):
+    name: str = Field(..., min_length=1, max_length=200)
+    price: float = Field(..., gt=0)
+
+
+class ExpenseItemResponse(BaseModel):
+    id: int
+    brew_id: int
+    name: str
+    price: float
     created_at: datetime
 
     class Config:

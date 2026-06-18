@@ -12,8 +12,8 @@ export default function AddBrew() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Add New Brew</h1>
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+      <h1 className="text-2xl font-serif text-charcoal dark:text-charcoal-dark mb-6">Add New Brew</h1>
+      <div className="bg-surf dark:bg-surf-dark rounded-xl shadow-sm border border-mist dark:border-mist-dark p-6">
         <BrewForm onSubmit={handleSubmit} submitLabel="Create Brew" />
       </div>
     </div>

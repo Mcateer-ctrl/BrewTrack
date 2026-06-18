@@ -35,6 +35,7 @@ class Brew(Base):
     updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
 
     readings = relationship("Reading", back_populates="brew", cascade="all, delete-orphan")
+    expenses = relationship("ExpenseItem", back_populates="brew", cascade="all, delete-orphan")
     notification_logs = relationship("NotificationLog", back_populates="brew", cascade="all, delete-orphan")
 
 
@@ -87,3 +88,15 @@ class NotificationLog(Base):
     status = Column(String, nullable=True)
 
     brew = relationship("Brew", back_populates="notification_logs")
+
+
+class ExpenseItem(Base):
+    __tablename__ = "expense_items"
+
+    id = Column(Integer, primary_key=True, index=True)
+    brew_id = Column(Integer, ForeignKey("brews.id"), nullable=False)
+    name = Column(String, nullable=False)
+    price = Column(Float, nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+    brew = relationship("Brew", back_populates="expenses")

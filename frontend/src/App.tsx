@@ -10,7 +10,7 @@ import Settings from './pages/Settings'
 
 function App() {
   const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem('darkMode') === 'true'
+    return localStorage.getItem('darkMode') !== 'false'
   })
 
   useEffect(() => {

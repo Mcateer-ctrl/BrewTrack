@@ -84,8 +84,8 @@ export default function BrewForm({ initialData, onSubmit, submitLabel }: BrewFor
     }
   }
 
-  const inputClass = 'w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent'
-  const labelClass = 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'
+  const inputClass = 'w-full px-3 py-2 rounded-lg border border-mist dark:border-mist-dark bg-surf dark:bg-surf-dark text-ink dark:text-ink-dark focus:ring-2 focus:ring-brew-600 focus:border-transparent'
+  const labelClass = 'block text-sm font-medium text-ink dark:text-ink-dark mb-1'
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -158,7 +158,6 @@ export default function BrewForm({ initialData, onSubmit, submitLabel }: BrewFor
             <input type="number" step="0.1" name="amount_of_liquid" value={form.amount_of_liquid} onChange={handleChange} min="0" className={inputClass} />
             <select name="amount_unit" value={form.amount_unit} onChange={handleChange} className={inputClass + ' w-28'}>
               <option>Litres</option>
-              <option>Gallons</option>
             </select>
           </div>
         </div>
@@ -193,14 +192,14 @@ export default function BrewForm({ initialData, onSubmit, submitLabel }: BrewFor
         <button
           type="submit"
           disabled={loading}
-          className="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-lg disabled:opacity-50 transition-colors"
+          className="px-6 py-2.5 bg-brew-600 hover:bg-brew-700 text-white font-medium rounded-lg disabled:opacity-50 transition-colors"
         >
           {loading ? 'Saving...' : submitLabel}
         </button>
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="px-6 py-2.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+          className="px-6 py-2.5 bg-mist dark:bg-mist-dark text-ink dark:text-ink-dark font-medium rounded-lg hover:bg-mist dark:hover:bg-mist-dark transition-colors"
         >
           Cancel
         </button>

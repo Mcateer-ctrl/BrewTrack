@@ -31,8 +31,18 @@ export interface Brew {
   ispindel_linked: boolean
   reminder_status: string | null
   days_fermenting: number | null
+  total_expenses: number | null
+  per_liter_price: number | null
   created_at: string
   updated_at: string
+}
+
+export interface ExpenseItem {
+  id: number
+  brew_id: number
+  name: string
+  price: number
+  created_at: string
 }
 
 export interface Reading {
@@ -125,6 +135,26 @@ export async function createReading(brewId: number, data: Partial<Reading>): Pro
 
 export async function deleteReading(id: number): Promise<void> {
   await fetch(`${API_BASE}/readings/${id}`, { method: 'DELETE' })
+}
+
+// Expenses
+export async function fetchExpenses(brewId: number): Promise<ExpenseItem[]> {
+  const res = await fetch(`${API_BASE}/brews/${brewId}/expenses`)
+  return res.json()
+}
+
+export async function createExpense(brewId: number, data: { name: string; price: number }): Promise<ExpenseItem> {
+  const res = await fetch(`${API_BASE}/brews/${brewId}/expenses`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
+export async function deleteExpense(id: number): Promise<void> {
+  await fetch(`${API_BASE}/expenses/${id}`, { method: 'DELETE' })
 }
 
 // Devices

@@ -21,12 +21,12 @@ export default function EditBrew() {
     navigate(`/brews/${id}`)
   }
 
-  if (loading || !brew) return <div className="text-center py-12 text-gray-500">Loading...</div>
+  if (loading || !brew) return <div className="text-center py-12 text-ash dark:text-ash-dark">Loading...</div>
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Edit Brew</h1>
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+      <h1 className="text-2xl font-serif text-charcoal dark:text-charcoal-dark mb-6">Edit Brew</h1>
+      <div className="bg-surf dark:bg-surf-dark rounded-xl shadow-sm border border-mist dark:border-mist-dark p-6">
         <BrewForm initialData={brew} onSubmit={handleSubmit} submitLabel="Save Changes" />
       </div>
     </div>

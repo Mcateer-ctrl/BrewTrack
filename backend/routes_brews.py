@@ -4,7 +4,7 @@ from typing import Optional, List
 from datetime import datetime, timezone, timedelta
 
 from database import get_db
-from models import Brew, Reading, ISpindelDevice
+from models import Brew, Reading, ISpindelDevice, ExpenseItem
 from schemas import BrewCreate, BrewUpdate, BrewResponse
 
 router = APIRouter(prefix="/api/brews", tags=["brews"])
@@ -69,6 +69,13 @@ def enrich_brew_response(brew: Brew, db: Session) -> dict:
     if brew.starting_gravity and latest_gravity and latest_gravity < brew.starting_gravity:
         current_abv = calculate_abv(brew.starting_gravity, latest_gravity)
 
+    # Expenses
+    expenses = db.query(ExpenseItem).filter(ExpenseItem.brew_id == brew.id).all()
+    total_expenses = round(sum(e.price for e in expenses), 2) if expenses else None
+    per_liter_price = None
+    if total_expenses and brew.amount_of_liquid and brew.amount_of_liquid > 0:
+        per_liter_price = round(total_expenses / brew.amount_of_liquid, 2)
+
     data = {
         "id": brew.id,
         "name": brew.name,
@@ -100,6 +107,8 @@ def enrich_brew_response(brew: Brew, db: Session) -> dict:
         "ispindel_linked": device is not None,
         "reminder_status": get_reminder_status(brew),
         "days_fermenting": get_days_fermenting(brew),
+        "total_expenses": total_expenses,
+        "per_liter_price": per_liter_price,
         "created_at": brew.created_at,
         "updated_at": brew.updated_at,
     }
